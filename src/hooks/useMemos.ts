@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo, useTransition } from 'react'
 import { Memo, MemoFormData } from '@/types/memo'
-import { getMemos, createMemo, updateMemo, deleteMemo, getMemoStats } from '@/actions/memos'
+import { getMemos, createMemo, updateMemo, deleteMemo } from '@/actions/memos'
 
 export const useMemos = () => {
   const [memos, setMemos] = useState<Memo[]>([])

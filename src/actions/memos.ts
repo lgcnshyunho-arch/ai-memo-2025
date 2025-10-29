@@ -6,7 +6,6 @@ import { Database } from '@/types/database'
 
 type MemoRow = Database['public']['Tables']['memos']['Row']
 type MemoInsert = Database['public']['Tables']['memos']['Insert']
-type MemoUpdate = Database['public']['Tables']['memos']['Update']
 
 // Helper function to convert database row to Memo interface
 function dbRowToMemo(row: MemoRow): Memo {
@@ -35,7 +34,7 @@ function memoFormDataToDb(formData: MemoFormData): Omit<MemoInsert, 'id' | 'crea
 
 export async function getMemos(): Promise<Memo[]> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const { data, error } = await supabase
       .from('memos')
@@ -56,7 +55,7 @@ export async function getMemos(): Promise<Memo[]> {
 
 export async function getMemoById(id: string): Promise<Memo | null> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const { data, error } = await supabase
       .from('memos')
@@ -81,7 +80,7 @@ export async function getMemoById(id: string): Promise<Memo | null> {
 
 export async function createMemo(formData: MemoFormData): Promise<Memo> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const dbData = memoFormDataToDb(formData)
     
@@ -105,7 +104,7 @@ export async function createMemo(formData: MemoFormData): Promise<Memo> {
 
 export async function updateMemo(id: string, formData: MemoFormData): Promise<Memo> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const dbData = memoFormDataToDb(formData)
     
@@ -130,7 +129,7 @@ export async function updateMemo(id: string, formData: MemoFormData): Promise<Me
 
 export async function deleteMemo(id: string): Promise<void> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const { error } = await supabase
       .from('memos')
@@ -152,7 +151,7 @@ export async function getMemoStats(): Promise<{
   byCategory: Record<string, number>
 }> {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     
     const { data, error } = await supabase
       .from('memos')
